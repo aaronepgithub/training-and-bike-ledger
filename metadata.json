@@ -1,0 +1,6 @@
+{
+  "name": "Training & Bike Ledger",
+  "description": "Personal read-only fitness, power progression, and bike comparison dashboard connecting to a backend fitness API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
