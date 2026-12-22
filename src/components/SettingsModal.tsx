@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Loader2, RefreshCw, X } from 'lucide-react';
-import { DEFAULT_API_BASE } from '../lib/api';
+import { DEFAULT_API_BASE, IS_STATIC_DEPLOYMENT } from '../lib/api';
 import type { ConnectionSettings, EndpointStatus } from '../lib/types';
 
 interface SettingsModalProps {
@@ -96,26 +96,28 @@ export function SettingsModal({
 
           <div>
             <div className="text-xs font-medium text-[#14191F] mb-2">Request Mode</div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label
-                className={`border p-3 cursor-pointer text-xs ${
-                  draftMode === 'proxy' ? 'border-[#1C4E78] bg-[#F0F4F8]' : 'border-[#DDE1E6] bg-white'
-                }`}
-              >
-                <div className="flex items-center gap-2 font-semibold text-[#14191F]">
-                  <input
-                    type="radio"
-                    name="connMode"
-                    checked={draftMode === 'proxy'}
-                    onChange={() => setDraftMode('proxy')}
-                    className="accent-[#1C4E78]"
-                  />
-                  Server Proxy (Recommended)
-                </div>
-                <p className="mt-1 text-[#66707C]">
-                  Routes GET requests through the local server to avoid browser CORS blocks.
-                </p>
-              </label>
+            <div className={`grid grid-cols-1 gap-3 ${IS_STATIC_DEPLOYMENT ? '' : 'sm:grid-cols-2'}`}>
+              {!IS_STATIC_DEPLOYMENT && (
+                <label
+                  className={`border p-3 cursor-pointer text-xs ${
+                    draftMode === 'proxy' ? 'border-[#1C4E78] bg-[#F0F4F8]' : 'border-[#DDE1E6] bg-white'
+                  }`}
+                >
+                  <div className="flex items-center gap-2 font-semibold text-[#14191F]">
+                    <input
+                      type="radio"
+                      name="connMode"
+                      checked={draftMode === 'proxy'}
+                      onChange={() => setDraftMode('proxy')}
+                      className="accent-[#1C4E78]"
+                    />
+                    Server Proxy (Recommended)
+                  </div>
+                  <p className="mt-1 text-[#66707C]">
+                    Routes GET requests through the local server to avoid browser CORS blocks.
+                  </p>
+                </label>
+              )}
 
               <label
                 className={`border p-3 cursor-pointer text-xs ${
@@ -133,7 +135,9 @@ export function SettingsModal({
                   Direct Browser Fetch
                 </div>
                 <p className="mt-1 text-[#66707C]">
-                  Calls the API directly from your browser. Requires CORS headers on the backend.
+                  {IS_STATIC_DEPLOYMENT
+                    ? 'GitHub Pages is static, so requests go directly to the configured API.'
+                    : 'Calls the API directly from your browser. Requires CORS headers on the backend.'}
                 </p>
               </label>
             </div>

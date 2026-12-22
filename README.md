@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Training & Bike Ledger
 
-# Run and deploy your AI Studio app
+A read-only fitness, power progression, and bike comparison dashboard.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/55cd2196-4695-419c-9da0-dd931fa4835e
+**Prerequisite:** Node.js 22 or newer.
 
-## Run Locally
+```powershell
+npm ci
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+Open the local URL printed by the server (usually `http://localhost:3000`).
 
+## Publish with GitHub Pages
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The site is deployed automatically whenever changes are pushed to `main`. The
+workflow also supports manual runs from the repository's **Actions** tab.
+
+1. In the repository, open **Settings → Pages**.
+2. Set **Build and deployment → Source** to **GitHub Actions**.
+3. Push a change to `main`, or run **Deploy to GitHub Pages** from **Actions**.
+4. Open <https://aaronepgithub.github.io/training-and-bike-ledger/>.
+
+The workflow installs dependencies, type-checks, builds the static site for its
+repository subpath, and deploys the build artifact. GitHub Pages only hosts the
+frontend; in the Pages build the browser calls the fitness API directly. The API
+must allow the origin `https://aaronepgithub.github.io` via CORS.
+
+For local development, the app continues to use its Express proxy by default.

@@ -5,7 +5,7 @@ import {
   buildFitnessModel,
   buildTodayPredictions,
 } from './lib/analytics';
-import { DEFAULT_API_BASE, extractArrayFromResponse, FitnessApiClient } from './lib/api';
+import { DEFAULT_API_BASE, extractArrayFromResponse, FitnessApiClient, IS_STATIC_DEPLOYMENT } from './lib/api';
 import type {
   ApiDataset,
   ApiRecord,
@@ -30,13 +30,13 @@ function loadStoredSettings(): ConnectionSettings {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<ConnectionSettings>;
       if (parsed.apiBase && (parsed.mode === 'proxy' || parsed.mode === 'direct')) {
-        return { apiBase: parsed.apiBase, mode: parsed.mode };
+        return { apiBase: parsed.apiBase, mode: IS_STATIC_DEPLOYMENT ? 'direct' : parsed.mode };
       }
     }
   } catch {
     // ignore storage errors
   }
-  return { apiBase: DEFAULT_API_BASE, mode: 'proxy' };
+  return { apiBase: DEFAULT_API_BASE, mode: IS_STATIC_DEPLOYMENT ? 'direct' : 'proxy' };
 }
 
 function loadStoredOverrides(): ThresholdOverrides {

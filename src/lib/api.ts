@@ -1,6 +1,7 @@
 import type { ApiRecord, ConnectionMode, ConnectionSettings, RawActivitiesState } from './types';
 
 export const DEFAULT_API_BASE = 'https://aaronep.pythonanywhere.com';
+export const IS_STATIC_DEPLOYMENT = import.meta.env.VITE_STATIC_DEPLOYMENT === 'true';
 const REQUEST_TIMEOUT_MS = 35_000;
 
 export interface FetchResult<T = ApiRecord> {
